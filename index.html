@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Staj ve İş İlanı Panosu</title>
+
+    <script src="form.js" defer></script>
 </head>
 
 <body>
@@ -30,7 +32,104 @@
         </section>
 
         <section id="basvuru-bolumu">
+
             <h2>Başvuru Formu</h2>
+
+            <form id="basvuru">
+
+                <p>
+                    <label for="ad-soyad">Ad Soyad</label>
+                    <br>
+                    <input
+                        type="text"
+                        id="ad-soyad"
+                        name="adSoyad"
+                        placeholder="Adınızı ve soyadınızı giriniz"
+                        required>
+                </p>
+
+                <p>
+                    <label for="eposta">E-posta Adresi</label>
+                    <br>
+                    <input
+                        type="email"
+                        id="eposta"
+                        name="eposta"
+                        placeholder="ornek@eposta.com"
+                        required>
+                </p>
+
+                <p>
+                    <label for="telefon">Cep Telefonu</label>
+                    <br>
+                    <input
+                        type="tel"
+                        id="telefon"
+                        name="telefon"
+                        placeholder="05XXXXXXXXX"
+                        pattern="05[0-9]{9}"
+                        title="05 ile başlayan 11 rakam giriniz."
+                        aria-describedby="telefon-aciklama"
+                        required>
+                    <br>
+                    <small id="telefon-aciklama">
+                        Telefon numaranızı 05 ile başlayan
+                        11 rakam olarak giriniz.
+                    </small>
+                </p>
+
+                <p>
+                    <label for="baglanti">
+                        GitHub veya CV Bağlantısı
+                    </label>
+                    <br>
+                    <input
+                        type="url"
+                        id="baglanti"
+                        name="baglanti"
+                        placeholder="https://github.com/kullanici"
+                        required>
+                </p>
+
+                <p>
+                    <label for="ilgi-alani">
+                        İlgilendiğiniz Alan
+                    </label>
+                    <br>
+                    <select
+                        id="ilgi-alani"
+                        name="ilgiAlani"
+                        required>
+
+                        <option value="">Seçiniz</option>
+                        <option value="on-yuz">Ön yüz</option>
+                        <option value="arka-uc">Arka uç</option>
+                        <option value="veri">Veri</option>
+                        <option value="sistem">Sistem</option>
+
+                    </select>
+                </p>
+
+                <p>
+                    <input
+                        type="checkbox"
+                        id="onay"
+                        name="onay"
+                        required>
+
+                    <label for="onay">
+                        Bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.
+                    </label>
+                </p>
+
+                <button type="submit">
+                    Başvuruyu Gönder
+                </button>
+
+            </form>
+
+            <p id="basvuru-ileti" role="status"></p>
+
         </section>
 
     </main>
