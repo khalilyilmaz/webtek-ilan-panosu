@@ -502,3 +502,128 @@ footer p {
     }
 
 }
+/* ADIM 7 - Başvuracaklarım listesi */
+
+/* İlan başlığı ve liste sayacı */
+
+.ilan-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.ilan-baslik h2 {
+    margin: 0;
+}
+
+/* Başvuracaklarım sayacı */
+
+#liste-sayisi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ana);
+    color: var(--beyaz);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: var(--golge);
+}
+
+/* Listeye ekleme düğmesi */
+
+.kart .basvur {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: auto;
+    padding: 12px 18px;
+    border: 1px solid var(--ana);
+    border-radius: 10px;
+    background-color: var(--ana-acik);
+    color: var(--ana);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Listeye ekleme simgesi */
+
+.kart .basvur::before {
+    content: "+";
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* Düğmenin üzerine gelindiğinde */
+
+.kart .basvur:hover {
+    background-color: var(--ana);
+    color: var(--beyaz);
+    transform: translateY(-2px);
+}
+
+/* Listeye eklenmiş ilanların düğmeleri */
+
+.kart .basvur.secili {
+    background-color: var(--ana);
+    color: var(--beyaz);
+    border-color: var(--ana);
+}
+
+/* Kaydedilmiş ilan simgesi */
+
+.kart .basvur.secili::before {
+    content: "✓";
+    font-size: 17px;
+}
+
+/* Kaydedilen ilan düğmesinin üzerine gelindiğinde */
+
+.kart .basvur.secili:hover {
+    background-color: var(--ana-koyu);
+    border-color: var(--ana-koyu);
+}
+
+/* Kaydedilmiş ilan kartı */
+
+.kart.kaydedildi {
+    border-color: var(--ana);
+    box-shadow: 0 5px 20px hsl(var(--ton) 60% 35% / 12%);
+}
+
+/* Depolama uyarısı */
+
+#liste-uyari:empty {
+    display: none;
+}
+
+#liste-uyari:not(:empty) {
+    background-color: #fff4e5;
+    color: #854d0e;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+/* Mobil görünüm */
+
+@media (max-width: 600px) {
+
+    .ilan-baslik {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #liste-sayisi {
+        font-size: 14px;
+        padding: 9px 16px;
+    }
+
+}
