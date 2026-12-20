@@ -392,3 +392,113 @@ footer p {
     }
 
 }
+/* ADIM 6 - Arama ve filtreleme bölümü */
+
+.filtreler {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: end;
+    background-color: var(--beyaz);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--kenarlik);
+    box-shadow: var(--golge);
+    margin-bottom: 22px;
+}
+
+.filtre-grubu {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.filtre-grubu label {
+    color: var(--metin);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.filtre-grubu input,
+.filtre-grubu select {
+    height: 48px;
+    background-color: var(--arka-plan);
+}
+
+.filtre-grubu input:focus,
+.filtre-grubu select:focus {
+    background-color: var(--beyaz);
+    border-color: var(--ana);
+}
+
+/* Filtreleri temizleme düğmesi */
+
+#temizle {
+    height: 48px;
+    background-color: var(--ana);
+    color: var(--beyaz);
+    white-space: nowrap;
+    font-size: 15px;
+    padding: 0 22px;
+}
+
+#temizle:hover {
+    background-color: var(--ana-koyu);
+}
+
+/* İlan sayısı ve durum mesajları */
+
+#durum {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 18px 0;
+    color: var(--ikincil-metin);
+}
+
+#durum[data-durum="bos"] {
+    text-align: center;
+    background-color: var(--ana-acik);
+    color: var(--ana-koyu);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+#durum[data-durum="hata"] {
+    text-align: center;
+    background-color: #fff0f0;
+    color: #b42318;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+#durum[data-durum="yukleniyor"] {
+    color: var(--ana);
+    text-align: center;
+    padding: 15px;
+}
+
+/* Tablet ve bilgisayar görünümü */
+
+@media (min-width: 768px) {
+
+    .filtreler {
+        grid-template-columns: 1fr 2fr auto;
+    }
+
+}
+
+/* Telefon görünümü */
+
+@media (max-width: 767px) {
+
+    .filtreler {
+        padding: 18px;
+        gap: 15px;
+    }
+
+    #temizle {
+        width: 100%;
+    }
+
+}
