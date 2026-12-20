@@ -1,0 +1,259 @@
+:root {
+    --ton: 302;
+    --ana: hsl(var(--ton) 60% 35%);
+    --ana-koyu: hsl(var(--ton) 60% 25%);
+    --ana-acik: hsl(var(--ton) 45% 96%);
+    --arka-plan: #f7f7fb;
+    --beyaz: #ffffff;
+    --metin: #252334;
+    --ikincil-metin: #686579;
+    --kenarlik: #e3e1eb;
+    --basarili: #18794e;
+    --golge: 0 6px 24px rgba(30, 20, 60, 0.06);
+}
+
+/* Genel sayfa ayarları */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--arka-plan);
+    color: var(--metin);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Üst bölüm */
+
+header {
+    background: linear-gradient(
+        135deg,
+        var(--beyaz),
+        var(--ana-acik)
+    );
+    text-align: center;
+    padding: 45px 20px;
+    border-bottom: 1px solid var(--kenarlik);
+}
+
+h1 {
+    color: var(--ana);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin: 0 0 22px;
+}
+
+/* Gezinme menüsü */
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--ana);
+    background-color: var(--beyaz);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 25px;
+    border: 1px solid var(--kenarlik);
+    border-radius: 25px;
+    transition: all 0.2s ease;
+}
+
+nav a:hover {
+    background-color: var(--ana);
+    color: var(--beyaz);
+    border-color: var(--ana);
+}
+
+/* Ana içerik */
+
+main {
+    width: 92%;
+    max-width: 1150px;
+    margin: 40px auto;
+}
+
+section {
+    margin-bottom: 40px;
+    scroll-margin-top: 25px;
+}
+
+h2 {
+    color: var(--ana);
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 22px;
+    letter-spacing: -0.5px;
+}
+
+/* İlanlar bölümü */
+
+#durum {
+    color: var(--ikincil-metin);
+    font-size: 15px;
+}
+
+#ilanlar {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Başvuru formu bölümü */
+
+#basvuru-bolumu {
+    background-color: var(--beyaz);
+    padding: clamp(20px, 4vw, 40px);
+    border-radius: 18px;
+    border: 1px solid var(--kenarlik);
+    box-shadow: var(--golge);
+}
+
+#basvuru-bolumu h2 {
+    border-bottom: 1px solid var(--kenarlik);
+    padding-bottom: 15px;
+}
+
+/* Form alanları */
+
+form p {
+    margin: 0 0 20px;
+}
+
+form br {
+    display: none;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+input:not([type="checkbox"]),
+select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    font-size: 15px;
+    font-family: inherit;
+    background-color: var(--beyaz);
+    color: var(--metin);
+    border: 1px solid #d6d3df;
+    border-radius: 10px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #797687;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--ana);
+    box-shadow: 0 0 0 3px hsl(var(--ton) 60% 35% / 12%);
+}
+
+small {
+    display: block;
+    color: var(--ikincil-metin);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Onay kutusu */
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0 6px 0 0;
+    vertical-align: middle;
+    accent-color: var(--ana);
+    cursor: pointer;
+}
+
+label[for="onay"] {
+    display: inline;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+/* Düğmeler */
+
+button {
+    background-color: var(--ana);
+    color: var(--beyaz);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: var(--ana-koyu);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--ana);
+    outline-offset: 4px;
+}
+
+/* Başarılı başvuru mesajı */
+
+#basvuru-ileti:empty {
+    display: none;
+}
+
+#basvuru-ileti:not(:empty) {
+    background-color: #e8f7ef;
+    color: var(--basarili);
+    border: 1px solid #bee5d0;
+    border-radius: 10px;
+    padding: 15px;
+    font-weight: 600;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+/* Sayfanın alt bölümü */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    background-color: var(--beyaz);
+    border-top: 1px solid var(--kenarlik);
+    color: var(--ikincil-metin);
+    font-size: 14px;
+}
+
+footer p {
+    margin: 0;
+}
