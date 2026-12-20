@@ -1,3 +1,5 @@
+import { ilanlariGetir } from "./veri.js";
+
 // İlan verilerinin bulunduğu dosya
 const ADRES = "ilanlar.json";
 
@@ -291,7 +293,7 @@ function filtreleriAyarla(kapali) {
 
 }
 
-// JSON dosyasından ilanları getirir
+// veri.js modülünü kullanarak ilanları getirir
 async function baslat() {
 
     durum("yukleniyor", "İlanlar yükleniyor…");
@@ -302,15 +304,7 @@ async function baslat() {
 
     try {
 
-        const yanit = await fetch(ADRES);
-
-        if (!yanit.ok) {
-
-            throw new Error("HTTP " + yanit.status);
-
-        }
-
-        ilanlar = await yanit.json();
+        ilanlar = await ilanlariGetir(ADRES);
 
         suzVeCiz();
 
